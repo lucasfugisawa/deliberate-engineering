@@ -2,6 +2,19 @@
 
 All notable changes to the `deliberate-engineering` plugin are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and the project aims at [Semantic Versioning](https://semver.org/) (pre-1.0: minor covers features and breaking changes, patch covers fixes).
 
+## [0.19.0] - 2026-12-16
+
+Orchestration now tells each worker the real limits it should plan around, and gives each worker a place to report what got in its way. Both come from the same observation: an agent plans well against limits and problems it can see, and badly against ones nobody surfaced.
+
+### Added
+- **A resource budget for orchestrated programs.** Before the first dispatch, the orchestration session asks the operator once for the program's real limits (a deadline or time box, a token or cost ceiling) and pace (finish quickly, or use what the work needs). The answer is recorded in the tracker's recovery anchor and in a new `Resource budget` field of every handoff, so each worker paces against the real limit instead of guessing one. When the operator states no limit, the default is to use what the work needs, declared as such; depth is still set by the cost of being wrong, so the default does not license unbounded rounds. When remaining work will not fit a stated limit, the operator chooses what to drop rather than having verification thinned in silence. The background-subagent band is now weighed against this budget, replacing a token-budget gate that named no budget.
+- **A `Problems with the task or environment` field in the work report.** A worker reports anything that got in the way and was not the work itself: a missing file or access, a credential that did not work, a tool that failed without an error, a handoff instruction that contradicted the repository. The orchestration session treats each one as a finding about the program and fixes it, or queues it for the operator, before the next dispatch that would hit it.
+
+### Documentation
+- **The orchestrate guide** describes the budget question at the first dispatch, the new work-report field, and what happens to a reported environment problem.
+
+**A note on the version.** This is a minor release because it adds contract fields and a new step to an existing skill. Existing handoffs, reports and trackers stay valid; they simply lack the new fields until the next one is written.
+
 ## [0.18.1] - 2026-09-14
 
 ### Fixed
