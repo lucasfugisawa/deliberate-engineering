@@ -27,6 +27,9 @@ The orchestration session writes this; a fresh session executes from it holding 
 ## Operator overrides in force        (author-filled: the judgment)
 <the lenses carrying an operator override that the decomposition already honored, and the operator's standing rules in force, both overrides of a shipped rule and rules the operator added themselves; with the operation applied to each. **Three answers, not two**: the list; "none" when there are none; and "unreadable" when the file could not be consulted, saying why and that every shipped rule was held in force. The worker inherits this calibration rather than rediscovering it, which matters most for the added rules: a fresh worker session may never read the override file itself. That is exactly why "none" must not stand in for unknown here, since the worker cannot check it and will act on it as fact.>
 
+## Resource budget        (generated: from the tracker's recovery anchor)
+<the program's real limits that bind this unit (a deadline, a time box, a token or cost ceiling) and its pace: finish quickly, or use what the work needs. When the operator stated none, write "No limit stated: use what the work needs", so the worker reads the default as a decision rather than a gap. If the unit cannot be done well inside the limit, the worker reports that instead of quietly doing less.>
+
 ## Scope: exact change
 <the specific change to make, concretely: files, behavior, boundary>
 
@@ -68,6 +71,9 @@ The worker writes this and returns it; then it is done. The orchestration sessio
 
 ## Not done per dispatch
 <anything in scope that was deliberately not done, and why: explicit, never silent>
+
+## Problems with the task or environment
+<anything that got in the way and was not the work itself: a file or access the handoff assumed and that was missing, a credential that did not work, a tool that failed or returned nothing without an error, a handoff instruction that contradicted the repository. For each, what you saw and what you did about it (worked around, stopped, guessed). Write "None" only when nothing got in the way; these reports are how a broken handoff or environment reaches the orchestration session before the next unit runs into it.>
 ```
 
 ---
@@ -83,6 +89,7 @@ One per program, the single source of truth `deliberate-engineering-state` deleg
 - Goal / definition of done: <one or two lines>
 - Where things stand: <the one-paragraph state of the whole program>
 - Next action: <the single next thing the orchestration session would do>
+- Resource budget: <the operator's real limits and pace, or "none stated: use what the work needs">
 - Key locations: <tracker, handoffs/, reports/, the work repo(s) + branches>
 
 ## Operator queue          (top: what needs a human now)

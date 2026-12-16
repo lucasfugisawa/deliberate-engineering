@@ -23,7 +23,7 @@ A workflow engine such as `superpowers`/Workflow owns the *execution mechanism*:
 
 ## It rides on the rules; it does not restate them
 
-Roughly two-thirds of this loop is the standing rules applied at a larger granularity, and it **cites** them rather than re-encoding them (a copy drifts from the catalog): Rule 1 keeps the human's hand on every outward or irreversible action a unit produces; Rule 3 governs verify-before-endorse and premise-freshness, and its re-derive-in-fresh-context clause is the backbone of the verify step; Rule 6 is why the program is recoverable and the orchestration session re-instantiable; Rule 8's earned-convergence is what widens the automation band; Rule 9's resolvability bar on shipped artifacts is the model for the self-contained-handoff bar, carried across by analogy (a handoff is not a shipped artifact, so this is Rule 9's discipline reused, not Rule 9 applying). The genuinely new material is small: the loop, the dispatch heuristic, the disposition ritual, and the tracker, and that is all this skill adds.
+Roughly two-thirds of this loop is the standing rules applied at a larger granularity, and it **cites** them rather than re-encoding them (a copy drifts from the catalog): Rule 1 keeps the human's hand on every outward or irreversible action a unit produces; Rule 3 governs verify-before-endorse and premise-freshness, and its re-derive-in-fresh-context clause is the backbone of the verify step; Rule 6 is why the program is recoverable and the orchestration session re-instantiable; Rule 8's earned-convergence is what widens the automation band; Rule 9's resolvability bar on shipped artifacts is the model for the self-contained-handoff bar, carried across by analogy (a handoff is not a shipped artifact, so this is Rule 9's discipline reused, not Rule 9 applying). The genuinely new material is small: the loop, the resource budget, the dispatch heuristic, the disposition ritual, and the tracker, and that is all this skill adds.
 
 ## The three roles
 
@@ -36,7 +36,7 @@ The operator's old all-in-one "conduit" role, split so each part sits where it b
 ## The loop
 
 ```
-plan (the orchestration session, in-session via the router + selectors)
+plan (the orchestration session, in-session via the router + selectors), and ask the resource budget once (see "Step: the resource budget")
  -> DISPATCH DECISION: inline vs dispatch; if dispatch, manual session vs subagent (see the two Steps below)
  -> HANDOFF: fill the contract (templates.md) and FREEZE THE PREMISE against a live-state read taken now
  -> EXECUTE: a fresh human-watched session by default; a background subagent only for the earned band
@@ -50,6 +50,14 @@ The worker is now done. A follow-up is a NEW self-contained handoff, never a kep
 ```
 
 Comms the loop produces (a reviewer reply, an operator-facing paste, a status note) route through `communication-collaboration-selector` and `deliberate-engineering-voice`, the same as any other communication; whether a batch is handled interactively or fully delegated stays an operator choice.
+
+## Step: the resource budget
+
+A worker plans around the limits it can see. A limit it cannot see stays invisible until the work runs into it, and by then the worker may have started what it cannot finish, or stopped early when it still had room to check its work. So before the first dispatch, ask the operator once, in the same message as that first dispatch approval, for the program's real limits (a deadline or time box, a token or cost ceiling) and its pace: finish quickly, or use what the work needs.
+
+When the operator states no limit, default to using what the work needs, and say that this default is in force. Depth is still set by the cost of being wrong, as everywhere in this plugin, so the default does not license unbounded rounds; what it rules out is cutting work short to save time or tokens nobody asked you to save. Record the answer in the tracker's recovery anchor and in every handoff, so each worker paces against the real limit instead of guessing one, and a resumed orchestration session inherits it.
+
+A stated limit bounds the program. When the remaining work will not fit it, say so and let the operator choose what to drop; quietly thinning verification to stay under the limit hides the trade-off from the person who owns it. Ask again only when the operator changes the budget or a disposition shows the program will overrun it.
 
 ## Step: the dispatch decision (the autonomy core)
 
@@ -73,14 +81,14 @@ A **background subagent** is allowed only when the unit is **all** of:
 - **low-stakes and reversible**; and
 - ending in **no outward or irreversible action**.
 
-The archetype is an adversarial critique, a read-only survey, or a scoped search. A subagent shares the orchestration session's process and token budget, so a manual session stays better for large units and for adversarial independence. The band **widens only as trust converges** on a unit-type (Rule 8), never by default, and it carries a **token-budget gate**, because one orchestration session plus N subagents plus verification fan-out compounds fast. When you take the subagent path, say so and say why the unit clears all four conditions (the elevated-autonomy declaration the rules already ask for).
+The archetype is an adversarial critique, a read-only survey, or a scoped search. A subagent shares the orchestration session's process and token budget, so a manual session stays better for large units and for adversarial independence. The band **widens only as trust converges** on a unit-type (Rule 8), never by default, and each subagent is weighed against the program's resource budget (see "Step: the resource budget"), because one orchestration session plus N subagents plus verification fan-out compounds fast. When you take the subagent path, say so and say why the unit clears all four conditions (the elevated-autonomy declaration the rules already ask for).
 
 ## The artifacts
 
 Three contracts carry the program; their skeletons live in `templates.md` in this directory. The skeletons **prescribe the required fields and leave the layout free**: the fields are what made real handoffs work, and the formatting is yours to adapt, and to grow only when a section actually overflows (start flat).
 
-- **Handoff** (outbound): mandate and why; the operator overrides already in force on the decomposition, so the worker inherits that calibration; premise-freshness freeze (the live heads/PR/branch state, read *now*); exact change and scope; gates to run; verification steps; the required WORK REPORT format; an explicit DO-NOT / out-of-scope list. The orchestration session **generates** most of this from a live-state read at dispatch time; only the genuine-judgment fields (the mandate, the scope DO-NOTs) are author-filled. A handoff must be resolvable by a session holding *only* the handoff (the same bar Rule 9 sets for shipped artifacts).
-- **Work report** (inbound): the new state (SHAs/heads); what changed; gate and test evidence; decisions and judgment calls made; an explicit "not done per dispatch" list.
+- **Handoff** (outbound): mandate and why; the operator overrides already in force on the decomposition, so the worker inherits that calibration; the resource budget the unit runs under; premise-freshness freeze (the live heads/PR/branch state, read *now*); exact change and scope; gates to run; verification steps; the required WORK REPORT format; an explicit DO-NOT / out-of-scope list. The orchestration session **generates** most of this from a live-state read at dispatch time; only the genuine-judgment fields (the mandate, the scope DO-NOTs) are author-filled. A handoff must be resolvable by a session holding *only* the handoff (the same bar Rule 9 sets for shipped artifacts).
+- **Work report** (inbound): the new state (SHAs/heads); what changed; gate and test evidence; decisions and judgment calls made; an explicit "not done per dispatch" list; and the problems the task or environment put in the way (a missing file or access, a credential that did not work, a tool that failed without an error, a handoff instruction that contradicted the repository). Those problems surface a broken handoff or environment that the worker would otherwise work around in silence, and the next unit would hit again. Treat each one as a finding about the program, not only about the unit: fix it, or queue it for the operator, before the next dispatch that would run into it.
 - **Program tracker** (state): an operator queue at the top, a chronological done-log at the bottom, per-stream status rows, and a **recovery anchor** kept always-current so any fresh session can re-instantiate the orchestration role. It self-audits on each disposition.
 
 ## Persistence: one store, delegated, scrubbed
@@ -105,4 +113,4 @@ When a workflow engine is present (`superpowers`, `feature-dev`, the Workflow to
 
 ## Output
 
-Report, briefly and as judgment rather than mechanics: for each unit, the dispatch decision (inline vs dispatch, and if dispatched, manual session vs subagent) with its reason; on a return, the verification depth chosen and the disposition (accept/reject/follow-up) with the evidence that decided it; and each Rule 1 gate where you stop and hand an outward action to the operator. When you take the earned subagent band, declare it and why the unit cleared all four conditions. Keep the tracker current on every disposition and say when a checkpoint was written.
+Report, briefly and as judgment rather than mechanics: once, at the start, the resource budget in force (the operator's stated limits and pace, or the use-what-the-work-needs default); for each unit, the dispatch decision (inline vs dispatch, and if dispatched, manual session vs subagent) with its reason; on a return, the verification depth chosen and the disposition (accept/reject/follow-up) with the evidence that decided it; and each Rule 1 gate where you stop and hand an outward action to the operator. When you take the earned subagent band, declare it and why the unit cleared all four conditions. Keep the tracker current on every disposition and say when a checkpoint was written.
