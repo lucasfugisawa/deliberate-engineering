@@ -2,6 +2,18 @@
 
 All notable changes to the `deliberate-engineering` plugin are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and the project aims at [Semantic Versioning](https://semver.org/) (pre-1.0: minor covers features and breaking changes, patch covers fixes).
 
+## [0.18.2] - 2026-12-17
+
+A session without an override file no longer loads the override protocol to arrive at silence.
+
+### Changed
+- **`deliberate-engineering-overrides` reads in two steps.** `SKILL.md` now holds only the read and its three answers: absent (do nothing, say nothing), unreadable (say so and hold every shipped rule, Rule 1 included) and present. The full protocol (the file format, the three operations, the declaration protocol with its elevated-autonomy acknowledgement, and ambiguity handling) moved unchanged to `protocol.md` in the same directory, which the skill opens only when `overrides.md` exists. Every lens-applying skill consults this one, and most sessions have no override file, so a consult that used to load about 22 KB of protocol now loads about 2 KB. Behavior with an override file is meant to be unchanged.
+
+### Tooling
+- **The pattern-citation control in `test-check-invariants.py` points at `protocol.md`,** where the citation it mutates now lives.
+
+**A note on the version.** This is a patch: the protocol text is unchanged and nothing becomes addressable that was not, only where the text is loaded from.
+
 ## [0.18.1] - 2026-09-14
 
 ### Fixed

@@ -297,7 +297,7 @@ case("a composition appendix whose stated count is wrong", "reachability",
      expect="claims 9 patterns and carries 8")
 
 case("a pattern citation that resolves to no pattern", "reachability",
-     lambda t: edit(t, f"{SK}/deliberate-engineering-overrides/SKILL.md",
+     lambda t: edit(t, f"{SK}/deliberate-engineering-overrides/protocol.md",
                     "review pattern #7", "review pattern #77"),
      expect="which is not a pattern in that catalog")
 
